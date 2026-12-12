@@ -1,0 +1,527 @@
+{
+  "sereniatech_dev": {
+    "categorie": "SérénIA Tech",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "juriclick": {
+    "categorie": "SérénIA Tech",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "conformo": {
+    "categorie": "SérénIA Tech",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "affichage_legal_entreprise": {
+    "categorie": "SérénIA Tech",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "entretien_ordis": {
+    "categorie": "SérénIA Tech",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "nettoyage_pc": {
+    "categorie": "SérénIA Tech",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "shorts": {
+    "categorie": "SérénIA Tech",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "site_internet_st_v3": {
+    "categorie": "SérénIA Tech",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "capafy_ai": {
+    "categorie": "SérénIA Tech",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "robert_ia": {
+    "categorie": "SérénIA Tech",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "business_runtime": {
+    "categorie": "SérénIA Tech",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "compta_asso": {
+    "categorie": "Associatif / social",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "lieux_hybrides": {
+    "categorie": "Associatif / social",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "rayonne_toi": {
+    "categorie": "Associatif / social",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "appli_se": {
+    "categorie": "Associatif / social",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "microsolidairenetwork": {
+    "categorie": "Associatif / social",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "fiches_ime": {
+    "categorie": "Associatif / social",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "reseau_toiles": {
+    "categorie": "Associatif / social",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "vertia_v3": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "vertia_v3_agents": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "ia_v7": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "ia_v6": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "appli_tsa_sdi_tdah": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "ia_tsa": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "visioaide": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "visio_live_runtime": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "visio_live_data": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "visio_tsa_data": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "bd_ia_v2": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "creazik_v3": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "stop_motion_ia": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "bot_ou_pas_bot": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "famicloud": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "famicloud_dev": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "password_manager_pro": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "macro_v2": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "ai_ssh_control": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "agent_trader": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "poker_v2": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "affichage_ascii": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "addict_ia": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "handy_appli": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "jarvix": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "localarenaai": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "ne_sous_x": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "poanc": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "travelingsound": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "utils_valheim": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "jarvis_v2": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "jennia": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "bot_lilo": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "loomkeeper_v3": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "flux": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "jegeekutile": {
+    "categorie": "Produit IA",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "vibeobs": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "roberto": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "atlas": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "tableaudebord": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "orga": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "orguia": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "autoclaude": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "caveman": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "labo": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "test_agents_geoffrey": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "participation_github_v2": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "mon_cerveau_test": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "workspace_second_cerveau_perso": {
+    "categorie": "Outillage / pilotage",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "ace_step_1_5": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "aucun (outil tiers)",
+    "notes": ""
+  },
+  "comfyui_qwen": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "aucun (outil tiers)",
+    "notes": ""
+  },
+  "comfyui_sana": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "aucun (outil tiers)",
+    "notes": ""
+  },
+  "ltx_video": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "aucun (outil tiers)",
+    "notes": ""
+  },
+  "whisper": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "aucun (outil tiers)",
+    "notes": ""
+  },
+  "ffmpeg": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "aucun (outil tiers)",
+    "notes": ""
+  },
+  "worldmodel": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "creation_llm": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "creation_3d": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "creation_videos": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "crea_zik": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "tts_local": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "ia_locales": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "comparatif_image": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "recherches_ia": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "ia_life": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "jeux_codes_par_ia_locales_ollama": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "biome_install": {
+    "categorie": "IA locale / R&D",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "jeu_pour_nino": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "jeux_2d_auto_claude": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "jeu_zombies": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "ponganoid_v5": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "ponganoid_v6": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "ponganoid_v4": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "pixelart_jeux_progressif": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "idle_game_auto_claude": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "valheim_auto": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "challenge_magic": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "pifpafpof": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "karaoke": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "chants_de_noel": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "court_metrage_akachi1": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "pourquoi_j_ai_pas_le_droit": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "bd_mickael_lussac": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "demo_noa": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "workspace_noa": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "wol": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  },
+  "cle_usb": {
+    "categorie": "Jeux / créatif / perso",
+    "potentiel_commercial": "à évaluer",
+    "notes": ""
+  }
+}

@@ -1,0 +1,13 @@
+# Changelog
+
+## v0.1 — 2026-12-12
+
+### Ajouté
+- Agent DOCUMENTATION, base SQLite (schéma v2) et import, UI mobile du portefeuille (E01, E02).
+- Discussion avec Claude depuis l'UI (E03) et prise de notes.
+- Roadmap dynamique (E05) : insertion par échéance, ordre validé par l'utilisateur, import des notes, lecture d'Atlas.
+- Favoris ordonnables par glisser-déposer.
+- Préparation automatique des séances de tests manuels 2 h avant chaque créneau (E06, `data/seances/`).
+
+### Modifié
+- Relais vocal retiré du démarrage du serveur (vocal abandonné, phase 5).

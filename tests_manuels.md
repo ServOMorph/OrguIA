@@ -1,0 +1,24 @@
+# Tests manuels en attente
+
+## Classement des projets (phase 1, roadmap_mvp.md)
+- Ouvrir `DOCUMENTATION/INDEX.md` : vérifier la catégorie de chaque projet (certaines sont déduites du seul nom du dossier).
+- Corriger `DOCUMENTATION/classement.json` (catégorie, potentiel commercial, notes), puis relancer `python DOCUMENTATION/scan_projets.py`.
+- Validé quand : catégories justes et potentiel commercial renseigné pour les projets vendables.
+
+## Discussion avec Claude depuis le téléphone (phase 3 bis, roadmap_mvp.md)
+- Par la passerelle, ouvrir une fiche projet : le code E02 et le bouton « Claude » apparaissent en haut.
+- Toucher « Claude » (écran E03), envoyer une question sur le projet affiché : la réponse arrive au fil de l'eau, Claude cite le bon projet.
+- Envoyer un second message : Claude se souvient du premier.
+- Validé quand : l'envoi passe par la passerelle (pas d'« origine refusée »), réponses et historique s'affichent.
+
+## Roadmap dynamique (phase 4, roadmap_mvp.md)
+- Par la passerelle, toucher « Roadmap » en haut à droite : écran E05, créneaux Maintenant, Aujourd'hui, Cette semaine, Plus tard.
+- Valider une note avec le Claude des notes, puis recharger E05 : la note apparaît dans le bon créneau, marquée « à valider ».
+- Ajouter un élément avec date et heure, le monter, le descendre, le commencer, le marquer fait ; toucher « Valider l'ordre ».
+- Ouvrir le bloc « Atlas (lecture seule) » : entrées et sessions d'Atlas, avec leur date de relevé.
+- Validé quand : chaque action revient sur E05 sans « origine refusée » et l'ordre affiché correspond à tes choix.
+
+## Séances de tests manuels (phase 4 bis, roadmap_mvp.md)
+- Par la passerelle, toucher « Séances » en haut : écran E06, prochaines séances avec leur état de préparation et liste des tests en attente des favoris.
+- Le 15/12 à 16:30 (serveur en marche) : `data/seances/seance_2026-12-15_1830.md` apparaît ; la liste reprend les tests encore présents dans les `tests_manuels.md` des favoris.
+- Validé quand : E06 s'affiche sans erreur sur le téléphone et la liste de la séance du 15/12 est écrite à l'heure.

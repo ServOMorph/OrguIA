@@ -1,0 +1,6 @@
+- [dette] Vocal abandonné le 2026-12-12 : le relais vocal n'est plus lancé par le serveur mais son code, ses tests (`tests/test_relais_vocal.py`), `ROBERTO/com_telephone/` et `.claude/commands/roberto.md` restent ; décider de les supprimer et de faire retirer l'entrée OrguIA du pont côté Roberto
+  - fait quand: fichiers retirés ou conservés par décision de l'utilisateur, Roberto informé.
+  - réf: `orguia/relais_vocal.py`.
+- [piste] Codex inutilisable pour les relectures déléguées : son modèle configuré (gpt-6.1-terra) n'est pas accessible avec le compte ChatGPT ; configuration non modifiée (choix de l'utilisateur), OpenCode utilisé à la place
+  - fait quand: modèle Codex corrigé par l'utilisateur ou piste écartée.
+  - réf: `C:\Users\raph6\.codex\config.toml`.
