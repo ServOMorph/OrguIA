@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2 — 2026-12-12
+
+### Ajouté
+- Alerte de séance sur le téléphone (pont de Roberto, projet `orguia`) quand la liste est prête.
+- Tâche Windows `OrguIA_Serveur` : démarrage du serveur à l'ouverture de session.
+
 ## v0.1 — 2026-12-12
 
 ### Ajouté

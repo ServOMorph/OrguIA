@@ -1,5 +1,10 @@
 # Tests manuels en attente
 
+## URGENT — Changer le mot de passe Zimbra (demande transmise par Orga, 2026-12-12)
+- Les identifiants Zimbra ont été servis sur le réseau local avant le correctif de `run.py` d'Orga (2026-12-12).
+- Changer le mot de passe du compte Zimbra.
+- Validé quand : nouveau mot de passe actif.
+
 ## Classement des projets (phase 1, roadmap_mvp.md)
 - Ouvrir `DOCUMENTATION/INDEX.md` : vérifier la catégorie de chaque projet (certaines sont déduites du seul nom du dossier).
 - Corriger `DOCUMENTATION/classement.json` (catégorie, potentiel commercial, notes), puis relancer `python DOCUMENTATION/scan_projets.py`.
@@ -21,4 +26,5 @@
 ## Séances de tests manuels (phase 4 bis, roadmap_mvp.md)
 - Par la passerelle, toucher « Séances » en haut : écran E06, prochaines séances avec leur état de préparation et liste des tests en attente des favoris.
 - Le 15/12 à 16:30 (serveur en marche) : `data/seances/seance_2026-12-15_1830.md` apparaît ; la liste reprend les tests encore présents dans les `tests_manuels.md` des favoris.
-- Validé quand : E06 s'affiche sans erreur sur le téléphone et la liste de la séance du 15/12 est écrite à l'heure.
+- Le 15/12 vers 16:30 : une notification « Séance de tests à 18:30 » arrive sur le téléphone.
+- Validé quand : E06 s'affiche sans erreur sur le téléphone, la liste de la séance du 15/12 est écrite à l'heure et l'alerte est reçue.

@@ -15,4 +15,4 @@ Python 3.13 (bibliothèque standard seule), SQLite, pytest. Serveur local sur 12
 - Lancement : `python run.py`.
 
 ## État actuel
-Portefeuille, discussion avec Claude, roadmap dynamique et préparation des séances de tests manuels en service. Reste : agenda professionnel (attente de sereniatech_dev). Le canal vocal est abandonné.
+Portefeuille, discussion avec Claude, roadmap dynamique et préparation des séances de tests manuels en service ; serveur lancé à l'ouverture de session, alerte de séance sur le téléphone. Reste : agenda professionnel (attente de sereniatech_dev). Le canal vocal est abandonné.

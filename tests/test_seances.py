@@ -138,3 +138,12 @@ def test_page_seances(env):
 
 def test_date_entre_parentheses_ignoree():
     assert seances.echeance_test("images avant les vidéos (2026-12-06)", REF) is None
+
+
+def test_alerte_une_fois_par_seance(env):
+    base, creneaux, dossier = env
+    appels = []
+    alerter = lambda c, n: appels.append((c["debut"], n))
+    seances.preparer(base, creneaux, dossier, datetime(2026, 12, 12, 16, 0), alerter=alerter)
+    seances.preparer(base, creneaux, dossier, datetime(2026, 12, 12, 17, 0), alerter=alerter)
+    assert appels == [(datetime(2026, 12, 12, 18, 0), 4)]

@@ -6,6 +6,7 @@ import threading
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from orguia import alerte
 from orguia.base import RACINE
 from orguia.roadmap import maintenant_local, valider_date
 
@@ -120,7 +121,8 @@ def a_preparer(creneaux, avance, maintenant):
     return [c for c in creneaux if c["debut"] - avance <= maintenant < c["fin"]]
 
 
-def preparer(chemin_base, fichier_creneaux=FICHIER_CRENEAUX, dossier=DOSSIER_SEANCES, maintenant=None):
+def preparer(chemin_base, fichier_creneaux=FICHIER_CRENEAUX, dossier=DOSSIER_SEANCES, maintenant=None,
+             alerter=None):
     maintenant = maintenant or maintenant_local()
     avance, creneaux = lire_creneaux(fichier_creneaux)
     ecrits = []
@@ -136,16 +138,24 @@ def preparer(chemin_base, fichier_creneaux=FICHIER_CRENEAUX, dossier=DOSSIER_SEA
         cible.parent.mkdir(parents=True, exist_ok=True)
         cible.write_text(rendu(c, elements, illisibles, maintenant), encoding="utf-8")
         ecrits.append(cible)
+        if alerter:
+            alerter(c, len(elements))
     return ecrits
 
 
-def demarrer(chemin_base, fichier_creneaux=FICHIER_CRENEAUX, dossier=DOSSIER_SEANCES, periode=PERIODE):
+def alerter_telephone(creneau, nombre):
+    ok, detail = alerte.envoyer(alerte.texte_seance(creneau, nombre))
+    print(f"Alerte de séance {'envoyée' if ok else 'non envoyée'} : {detail}", file=sys.stdout if ok else sys.stderr)
+
+
+def demarrer(chemin_base, fichier_creneaux=FICHIER_CRENEAUX, dossier=DOSSIER_SEANCES, periode=PERIODE,
+             alerter=alerter_telephone):
     arret = threading.Event()
 
     def boucle():
         while not arret.is_set():
             try:
-                for f in preparer(chemin_base, fichier_creneaux, dossier):
+                for f in preparer(chemin_base, fichier_creneaux, dossier, alerter=alerter):
                     print(f"Séance préparée : {f}")
             except Exception as err:
                 print(f"Préparation de séance impossible : {err}", file=sys.stderr)
