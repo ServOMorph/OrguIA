@@ -25,6 +25,6 @@
 
 ## Séances de tests manuels (phase 4 bis, roadmap_mvp.md)
 - Par la passerelle, toucher « Séances » en haut : écran E06, prochaines séances avec leur état de préparation et liste des tests en attente des favoris.
-- Le 15/12 à 16:30 (serveur en marche) : `data/seances/seance_2026-12-15_1830.md` apparaît ; la liste reprend les tests encore présents dans les `tests_manuels.md` des favoris.
-- Le 15/12 vers 16:30 : une notification « Séance de tests à 18:30 » arrive sur le téléphone.
+- Le 15/12 à 16:00 (serveur en marche) : `data/seances/seance_2026-12-15_1800.md` apparaît ; la liste reprend les tests encore présents dans les `tests_manuels.md` des favoris.
+- Le 15/12 vers 16:00 : une notification « Séance de tests à 18:00 » arrive sur le téléphone.
 - Validé quand : E06 s'affiche sans erreur sur le téléphone, la liste de la séance du 15/12 est écrite à l'heure et l'alerte est reçue.
