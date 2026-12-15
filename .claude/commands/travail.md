@@ -50,7 +50,12 @@ est en rodage : elle est corrigée à chaque usage (section « Historique des am
    - reste à faire, et ce qui doit aller dans `/close` (`signals.md`, `tests_manuels.md`).
    Ne pas lancer `/close` : le proposer.
 
-6. **Amélioration de la commande.** Toujours terminer par une proposition concrète d'amélioration de
+6. **Prochaine session.** Après le bilan, demander à l'utilisateur la date et la durée de la prochaine
+   session de travail (`AskUserQuestion` : 2 à 3 propositions de créneaux tirées de l'agenda connu,
+   réponse libre possible). Journaliser la réponse et la reporter dans le « Prochaine étape exacte » du
+   `/close` ; ne pas inscrire le créneau ailleurs sans accord.
+
+7. **Amélioration de la commande.** Toujours terminer par une proposition concrète d'amélioration de
    `/travail`, tirée de ce qui a gêné ou manqué pendant la session (une seule, la plus utile).
    La poser avec `AskUserQuestion` : « Appliquer », « Autre formulation », « Ignorer ».
    - Accord : modifier ce fichier, ajouter une ligne à l'historique ci-dessous, relire le résultat.
@@ -62,3 +67,4 @@ est en rodage : elle est corrigée à chaque usage (section « Historique des am
 - 2026-12-15 : création (première utilisation : session de 1 h 30 du 15/12).
 - 2026-12-15 : l'objectif est toujours demandé à l'utilisateur ; ajout d'un cinquième du temps en fin de session, avant le bilan, pour un projet créatif (BD ce soir).
 - 2026-12-15 : rappel d'heure en tête de chaque réponse pendant la session (la bascule créative et le bilan étaient passés sans alerte lors du premier usage).
+- 2026-12-15 : en fin de session, demande à l'utilisateur de la date et de la durée de la prochaine session.

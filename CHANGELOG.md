@@ -3,7 +3,7 @@
 ## v0.3 — 2026-12-15
 
 ### Ajouté
-- Commande `/travail` : session de travail chronométrée avec créatif en fin de session et amélioration proposée.
+- Commande `/travail` : session de travail chronométrée avec créatif en fin de session, demande de la prochaine session et amélioration proposée.
 
 ### Modifié
 - `tests_manuels.md` : séance du 15/12 corrigée de 18:30 en 18:00.

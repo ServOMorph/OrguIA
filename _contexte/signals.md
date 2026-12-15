@@ -52,7 +52,7 @@
 - EN ATTENTE : alerte téléphone reçue ; première image générée par le portail.
 
 ## Prochaine étape exacte
-Trancher les 6 ambiguïtés des retours de séance et relayer les résultats ; lire le résultat de la génération d'image et la brancher à l'overlay ; changer le mot de passe Zimbra.
+Prochaine session de travail : dimanche 20/12/2026, 10:00-11:30 (1 h 30), fixée par l'utilisateur. Trancher les 6 ambiguïtés des retours de séance et relayer les résultats ; lire le résultat de la génération d'image et la brancher à l'overlay ; changer le mot de passe Zimbra.
 
 ## Question bloquante pour la session suivante
 Aucune
