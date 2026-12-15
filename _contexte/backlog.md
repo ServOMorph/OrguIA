@@ -4,3 +4,6 @@
 - [piste] Codex inutilisable pour les relectures déléguées : son modèle configuré (gpt-6.1-terra) n'est pas accessible avec le compte ChatGPT ; configuration non modifiée (choix de l'utilisateur), OpenCode utilisé à la place
   - fait quand: modèle Codex corrigé par l'utilisateur ou piste écartée.
   - réf: `C:\Users\raph6\.codex\config.toml`.
+- [piste] Agenda professionnel par lien iCal via sereniatech_dev : reporté par l'utilisateur le 2026-12-15 (« ne pas me le rappeler », il le demandera) ; tâche Windows `OrguIA_DemandeAgenda` désactivée
+  - fait quand: l'utilisateur relance la fonction, ou piste écartée.
+  - réf: `orguia/demande_agenda.py`.
