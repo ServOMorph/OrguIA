@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.4 — 2026-12-17
+
+### Ajouté
+- `travail/` : timer déplaçable à trois designs, écrans plein écran (début, pause, bilan, fin), ouverture de VS Code sur le projet créatif.
+
+### Modifié
+- `/travail` lance le timer et les écrans.
+
+### Corrigé
+- Tests sous Windows : UTF-8 forcé (`tests/conftest.py`).
+
 ## v0.3 — 2026-12-15
 
 ### Ajouté

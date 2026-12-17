@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Session de travail</title>
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#0b0620;font-family:"Segoe UI",system-ui,sans-serif}
+#o{position:fixed;inset:0;display:grid;place-items:center;cursor:pointer;background:
+ radial-gradient(circle at 20% 20%,#ff3d81 0,transparent 45%),
+ radial-gradient(circle at 80% 30%,#ffb100 0,transparent 40%),
+ radial-gradient(circle at 50% 90%,#3b2bff 0,transparent 50%),#120a35;
+ background-size:140% 140%;animation:bg 9s ease-in-out infinite alternate;transition:opacity .5s,transform .5s}
+#o.f{opacity:0;transform:scale(1.08)}
+@keyframes bg{to{background-position:100% 100%}}
+#img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+#sh{position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(11,6,32,.85))}
+.c{position:relative;text-align:center;padding:4vh 5vw;transform:rotate(-3deg);animation:pop .8s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:rotate(-12deg) scale(.2);opacity:0}}
+.b{display:inline-block;background:#fff;color:#16102f;border:.7vmin solid #16102f;border-radius:3vmin;padding:4vmin 6vmin;box-shadow:1.6vmin 1.6vmin 0 #16102f,3.2vmin 3.2vmin 0 rgba(255,61,129,.8)}
+small{display:block;letter-spacing:.6em;font-weight:800;color:#ff3d81;font-size:2.2vmin;margin-bottom:1.5vmin;text-transform:uppercase}
+h1{font-family:Impact,"Arial Black",sans-serif;font-size:9vmin;line-height:1;text-transform:uppercase;letter-spacing:.02em;
+ background:linear-gradient(90deg,#ff3d81,#ffb100,#3b2bff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.25vmin #16102f}
+p{margin-top:2vmin;font-size:2.8vmin;font-weight:700}
+.h{position:absolute;bottom:5vh;width:100%;text-align:center;color:#ffffffb0;font-size:2vmin;letter-spacing:.3em;text-transform:uppercase;animation:p 2s ease-in-out infinite}
+@keyframes p{50%{opacity:.35}}
+</style></head><body>
+<div id="o">
+ <img id="img" alt=""><div id="sh"></div>
+ <div class="c"><div class="b"><small id="s"></small><h1 id="t"></h1><p id="p"></p></div></div>
+ <div class="h" id="h"></div>
+</div>
+<script>
+var Q=new URLSearchParams(location.search),ph=Q.get('phase')||'pause',pr=Q.get('projet')||'la BD';
+var T={
+ debut:['Début de session','C\'est parti !','Un objectif, du temps, et on y va.','Clique pour commencer'],
+ pause:['Pause créative','C\'est l\'heure de '+pr+' !','Pose le reste, le crayon t\'attend.','Clique pour ouvrir '+pr],
+ bilan:['Bilan','Faisons le point','Fait, pas fait, et la suite.','Clique pour fermer'],
+ fin:['Fin de travail','Bien joué !','La session est terminée.','Clique pour fermer']
+}[ph]||[];
+s.textContent=T[0];t.innerHTML=T[1];p.textContent=T[2];h.textContent=T[3];
+var im=document.getElementById('img');im.onerror=function(){im.style.display='none';sh.style.display='none'};
+im.src='images/'+ph+'.png';
+function fermer(){var o=document.getElementById('o');o.classList.add('f');setTimeout(function(){window.close();o.style.display='none'},500)}
+o.onclick=function(){
+ if(ph==='pause'){fetch('/ouvrir_projet',{method:'POST'}).finally(fermer)}else{fermer()}
+};
+</script></body></html>

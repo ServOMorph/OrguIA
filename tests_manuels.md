@@ -28,3 +28,8 @@
 - Le 15/12 à 16:00 (serveur en marche) : `data/seances/seance_2026-12-15_1800.md` apparaît ; la liste reprend les tests encore présents dans les `tests_manuels.md` des favoris.
 - Le 15/12 vers 16:00 : une notification « Séance de tests à 18:00 » arrive sur le téléphone.
 - Validé quand : E06 s'affiche sans erreur sur le téléphone, la liste de la séance du 15/12 est écrite à l'heure et l'alerte est reçue.
+
+## Timer et écrans de /travail (commande /travail)
+- Lancer `/travail` : le timer apparaît, se déplace à la souris, le clic droit change design, taille et opacité.
+- À la bascule créative, cliquer sur l'écran de pause : VS Code s'ouvre sur `BD_IA_V2`, sur l'écran principal, agrandi.
+- Validé quand : timer suivi sur une session entière et ouverture de VS Code par un clic réel.

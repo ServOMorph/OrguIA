@@ -7,7 +7,10 @@ Assistant d'organisation professionnelle
 Python 3.13, bibliothèque standard seule, SQLite (`data/orguia.db`, schéma v2), pytest (à lancer sous PowerShell). Serveur `ThreadingHTTPServer` sur 127.0.0.1:4019 (`python run.py`), exposé au téléphone par la passerelle de Roberto (route `/orguia`). Lecture seule chez les autres projets.
 
 ## État actuel (réécrit intégralement à chaque /close)
-Phases 1, 2, 3, 3 bis et 4 bis faites ; phase 4 faite sauf l'agenda ; phase 5 (vocal) abandonnée. Écrans E01, E02, E03, E05, E06 ; serveur lancé par la tâche `OrguIA_Serveur`. Séance de tests du 15/12 passée avec Roberto (16 tests sur 110). Commande `/travail` créée ; chantier en cours : image de pause créative générée d'après la BD (session `orguia` déclarée côté VertIA) et timer visible.
+Phases 1, 2, 3, 3 bis et 4 bis faites ; phase 4 faite sauf l'agenda, écran E05 à valider ; phase 5 (vocal) abandonnée.
+Écrans E01, E02, E03, E05, E06 ; serveur lancé par la tâche `OrguIA_Serveur` ; 71 tests passants.
+Séance de tests du 15/12 passée avec Roberto (16 tests sur 110).
+`/travail` : timer déplaçable et écrans plein écran en place (`travail/`), à éprouver le 20/12 ; trois images sur quatre manquantes.
 
 ## Décisions structurantes (append only — 10 entrées max, 5 lignes max/entrée, archiver au-delà)
 - 2026-12-11 : Initialisation du protocole vibecoding.

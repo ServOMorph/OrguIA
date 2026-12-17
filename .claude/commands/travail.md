@@ -26,6 +26,9 @@ est en rodage : elle est corrigée à chaque usage (section « Historique des am
      10 minutes ; travail = le reste. Annoncer les trois heures de bascule.
    - Journaliser : `AAAA-MM-JJ HH:MM | action | session de travail <durée> : <objectif> + créatif
      <projet>` dans `_contexte/journal_session.md`.
+   - Lancer le timer visible, fin de session comprise (créatif et bilan inclus) :
+     `python travail/lancer.py timer --fin HH:MM` (déplaçable, clic droit pour design, taille, opacité).
+   - Afficher l'écran de début : `python travail/lancer.py overlay debut`.
 
 2. **Découpage.** Proposer 2 à 4 étapes avec une durée estimée chacune, dont la somme reste dans le temps
    de travail (hors créatif et bilan). Attendre l'accord ou l'ajustement.
@@ -40,11 +43,14 @@ est en rodage : elle est corrigée à chaque usage (section « Historique des am
    - Idée hors objectif : la noter dans le journal (`décision`), ne pas la traiter.
 
 4. **Bascule créative.** À l'heure de bascule (ou dès qu'un relevé d'heure la dépasse) : arrêter le
-   travail en cours, le noter dans le journal avec son état, puis passer au projet créatif pour
+   travail en cours, le noter dans le journal avec son état, afficher l'écran de pause
+   (`python travail/lancer.py overlay pause --projet "<projet>"` ; un clic ouvre VS Code sur le projet
+   créatif, `D:\ServOMorph\BD_IA_V2` pour la BD), puis passer au projet créatif pour
    durée / 5. Sur ce temps, rester sur le projet créatif choisi, sans reprendre les actions du projet.
    Aucun suivi d'étapes : seulement un rappel de l'heure de fin du créatif.
 
-5. **Bilan.** À la fin du temps créatif, en 10 lignes au plus :
+5. **Bilan.** À la fin du temps créatif, afficher `python travail/lancer.py overlay bilan`, puis en
+   10 lignes au plus :
    - fait / non fait par rapport au « fait quand » ; ce qui a avancé sur le projet créatif ;
    - temps réel par étape, écart avec l'estimation ;
    - reste à faire, et ce qui doit aller dans `/close` (`signals.md`, `tests_manuels.md`).
@@ -61,6 +67,7 @@ est en rodage : elle est corrigée à chaque usage (section « Historique des am
    - Accord : modifier ce fichier, ajouter une ligne à l'historique ci-dessous, relire le résultat.
    - Refus : ajouter la ligne à l'historique avec la mention « refusée ».
    Ne jamais modifier ce fichier sans l'accord de l'utilisateur.
+   Terminer par `python travail/lancer.py overlay fin`.
 
 ## Historique des améliorations
 
@@ -68,3 +75,4 @@ est en rodage : elle est corrigée à chaque usage (section « Historique des am
 - 2026-12-15 : l'objectif est toujours demandé à l'utilisateur ; ajout d'un cinquième du temps en fin de session, avant le bilan, pour un projet créatif (BD ce soir).
 - 2026-12-15 : rappel d'heure en tête de chaque réponse pendant la session (la bascule créative et le bilan étaient passés sans alerte lors du premier usage).
 - 2026-12-15 : en fin de session, demande à l'utilisateur de la date et de la durée de la prochaine session.
+- 2026-12-16 : timer visible et écrans plein écran (début, pause, bilan, fin) via `travail/lancer.py` ; clic sur la pause ouvre VS Code sur le projet créatif.

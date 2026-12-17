@@ -1,4 +1,4 @@
-# Signals — OrguIA   (MAJ 2026-12-15)
+# Signals — OrguIA   (MAJ 2026-12-17)
 
 ## Actions ouvertes
 <!-- ≤ 20 entrées (ligne « Backlog » exclue) ; dette et findings non urgents -> _contexte/backlog.md -->
@@ -11,46 +11,40 @@
 - [P1|ouvert] Test urgent transmis par Orga : changer le mot de passe Zimbra (identifiants servis sur le réseau local avant le correctif de `run.py` d'Orga)
   - fait quand: nouveau mot de passe actif, section retirée de `tests_manuels.md`.
   - réf: `tests_manuels.md`.
-- [P1|ouvert] Roadmap dynamique (E05) : valider l'ordre ; l'élément « créneau de travail SérénIATech » (échéance 18/12) demande à l'utilisateur de poser le créneau dans son agenda (OrguIA ne peut pas y écrire)
+- [P1|ouvert] Roadmap dynamique (E05) : valider l'ordre ; l'élément « créneau de travail SérénIATech » (échéance 18/12, soit le lendemain du 17/12) demande à l'utilisateur de poser le créneau dans son agenda (OrguIA ne peut pas y écrire)
   - fait quand: élément marqué fait sur E05, ordre validé.
   - réf: `orguia/roadmap.py`, écran E05 `/roadmap`.
-- [P2|ouvert] Images de pause créative de `/travail` : session `orguia` déclarée dans `vram_lock.py` par VertIA_v3 et portail redémarré le 15/12 ; première génération (image.generer, qwen, 1536x864, cave voûtée avec Elias et Finn) lancée : délai d'attente de 540 s dépassé, aucune image reçue (demande c55ec723dca249c3a3b94cac3e943ec4, cause non diagnostiquée : GPU occupé ou délai trop court) ; reste à faire : 4 images par session (pause créative, bilan, fin de travail complet, début de la session suivante, générées après la session), charte déduite de `BD_IA_V2/projects/harmonica-de-finn`, affichage dans l'overlay (actuel : `scratchpad/overlay_bd.html`, temporaire) et ouverture de VS Code (dossier BD_IA_V2, extension Claude Code, écran principal, agrandi) au clic via un lanceur local
-  - fait quand: image affichée par l'overlay, clic ouvrant VS Code, `/travail` branché.
-  - réf: `.claude/commands/travail.md`, `D:\ServOMorph\BD_IA_V2\projects\harmonica-de-finn\config.json`.
-- [P2|ouvert] Timer visible de `/travail` : petit overlay déplaçable et paramétrable, plusieurs designs, lancé avec `/travail`
-  - fait quand: timer fonctionnel et branché sur `/travail`.
-  - réf: `.claude/commands/travail.md`.
+- [P2|ouvert] Écrans de `/travail` : lanceur, quatre écrans plein écran et ouverture de VS Code en place (`travail/`), `pause.png` générée et posée ; reste les images `debut.png`, `bilan.png`, `fin.png` (l'utilisateur n'en veut pas pour le moment, 2026-12-16), la génération après chaque session pour la suivante, la charte à soumettre et le panneau Claude Code non ouvert automatiquement
+  - fait quand: quatre images affichées et clic réel sur l'écran de pause ouvrant VS Code sur BD_IA_V2.
+  - réf: `travail/lancer.py`, `travail/overlay.html`, `tests_manuels.md`.
 - [P2|attente] Bilan de la session VertIA_v3 sur l'automatisation de ses tests manuels (demandé le 2026-12-12) ; la séance du 15/12 a marqué 5 tests VibeObs « automatique »
   - fait quand: bilan reçu (nombre de tests automatisés, nombre restant manuel et pourquoi).
   - réf: `D:\ServOMorph\VertIA_v3\tests_manuels.md`.
-- [P2|ouvert] Tests manuels d'OrguIA à passer : classement des projets, discussion depuis le téléphone, écran E05 roadmap, écran E06 séances
+- [P2|ouvert] Tests manuels d'OrguIA à passer : classement des projets, discussion depuis le téléphone, écran E05 roadmap, écran E06 séances, timer et écrans de `/travail`
   - fait quand: sections validées et retirées de `tests_manuels.md`.
   - réf: `tests_manuels.md`.
 - Backlog : 3 entrées (dette 1, piste 2) — `_contexte/backlog.md`
 
-## Dernière session (2026-12-15)
+## Dernière session (2026-12-17)
 <!-- Écrasé intégralement par /close. Synthèse < 25 lignes. -->
-# Session du 2026-12-15
+# Session du 2026-12-17
 
 ## Décisions prises
-- Commande `/travail` créée (session chronométrée, objectif demandé, cinquième du temps en créatif avant le bilan, proposition d'amélioration en fin) ; rappel d'heure en tête de chaque réponse ajouté après le premier usage.
-- Tests manuels de la séance passés avec Roberto sur le PC ; résultats à relayer aux sessions propriétaires (accord de l'utilisateur).
-- Sessions de clients ouvertes séparément (Rayonne Toi, FR Gironde, Réseau Toiles) : l'utilisateur travaille directement avec elles.
-- Image de pause créative différente à chaque session, d'après la BD_IA_V2 ; timer visible à construire.
+- Pas de nouvelle image pour le moment ; le reste du chantier `/travail` avancé sans elles.
 
 ## Livrables produits ou modifiés
-- `.claude/commands/travail.md` : créé et amélioré (non encore éprouvé en entier).
-- `tests_manuels.md` : séance du 15/12 corrigée de 18:30 en 18:00.
-- Boîte de consignes `D:\Consignes\orguia` en service (surveillance relancée à chaque /start).
+- `travail/` (`lancer.py`, `serveur.py`, `timer.py`, `overlay.html`) : créé ; images hors git.
+- `.claude/commands/travail.md` : timer et écrans branchés (non éprouvé sur une vraie session).
+- `tests/conftest.py` : UTF-8 forcé, 71 tests passants sous Windows.
+- `tests_manuels.md` : section timer et écrans de `/travail` ajoutée.
 
 ## Hypothèses validées / invalidées
-- VALIDE : E06 répond 200 côté serveur ; fichier de séance écrit à 16:00.
-- INVALIDE : séance à 18:30 (créneau réel 18:00-19:30).
-- EN ATTENTE : alerte téléphone reçue ; première image générée par le portail (délai de 540 s dépassé).
-- Retours de séance tranchés : TSA n° 100 échec ; SérénIATech n° 2 validé, n° 1 suppression devis manuel, n° 3 agenda reporté ; VibeObs n° 5 à 7 actions P1 chez les projets concernés ; n° 12 reporté.
+- VALIDE : image `pause.png` générée par le portail le 16/12 ; trois designs du timer et écran « début » affichés ; VS Code sur l'écran principal, agrandi (requête directe au serveur).
+- INVALIDE : VS Code maximisé dès l'ouverture (il revenait sur l'écran de gauche) -> repositionnement répété jusqu'à stabilité.
+- EN ATTENTE : clic réel sur l'écran de pause ; alerte et E06 sur le téléphone ; validation de l'écran E05.
 
 ## Prochaine étape exacte
-Prochaine session de travail : dimanche 20/12/2026, 10:00-11:30 (1 h 30), fixée par l'utilisateur. Relayer les résultats des tests suivants de la séance ; diagnostiquer la génération d'image (délai dépassé) et la brancher à l'overlay ; changer le mot de passe Zimbra.
+Valider l'écran E05 et poser le créneau SérénIATech (échéance 18/12). Prochaine session de travail : dimanche 20/12/2026, 10:00-11:30, avec le premier usage réel du timer et des écrans de `/travail`.
 
 ## Question bloquante pour la session suivante
 Aucune

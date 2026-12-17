@@ -11,3 +11,5 @@ credentials*.json
 data/
 __pycache__/
 .pytest_cache/
+travail/images/
+travail/timer_config.json
