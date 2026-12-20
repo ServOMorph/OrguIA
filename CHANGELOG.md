@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.5 — 2026-12-20
+
+### Ajouté
+- Bouton « Commenter » avec case Urgent sur chaque écran ; `orguia/retours.py` (stockage JSONL, urgents, file, tri Haïku par lot, surveillant) et route `/api/retour`.
+- Onglet Débrief (E07) : parcours en diapositives avec détails dépliables.
+- Lecture seule de l'agenda professionnel (`orguia/agenda.py`, inactive sans `ORGUIA_AGENDA`).
+- Commandes `/lancement_process_fin_de_semaine` et `/mise_en_veille_pc`.
+
+### Modifié
+- En-tête de l'interface sur deux lignes, lisible sur téléphone.
+- `data/creneaux_travail.json` : créneau du 2026-12-20 10:00-11:00.
+
 ## v0.4 — 2026-12-17
 
 ### Ajouté

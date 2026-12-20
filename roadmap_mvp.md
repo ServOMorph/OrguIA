@@ -57,8 +57,9 @@ Attendre sa réponse écrite. Ne pas commencer la phase suivante sans confirmati
 - Vue « maintenant / aujourd'hui / semaine / plus tard », insertion par échéance, validation de l'ordre par l'utilisateur.
 - Ajout et changement de statut depuis le téléphone.
 - Intégration des notes validées (`data/notes_validees.md`, phase 3 bis) dans la roadmap dynamique.
-- Lecture des informations de sessions d'Atlas (sans duplication).
+- Lecture des informations de sessions d'Atlas (sans duplication) : faite ; Atlas sorti de la boucle le 2026-12-19, bloc Atlas d'E05 à retirer sur décision.
 - Agenda professionnel (demande du 2026-12-11) : récupéré auprès de la session sereniatech_dev quand elle sera prête, puis travaillé dans OrguIA. Toute nouvelle récupération exige l'autorisation de sereniatech_dev. Demande quotidienne à sereniatech_dev chaque matin à partir de 6 h.
+- Lecture de l'agenda professionnel (`orguia/agenda.py`, lecture seule, inactive sans `ORGUIA_AGENDA`) : faite le 2026-12-19.
 - Tests de la règle d'insertion.
 
 **⏸ Checkpoint** — Demander à l'utilisateur de faire `/compact` avant de continuer.
@@ -77,6 +78,15 @@ Attendre sa réponse écrite. Ne pas commencer la phase suivante sans confirmati
 ## Phase 5 — V1 voix (pont Roberto) [ABANDONNÉE]
 - Consultation et capture vocale via VibeObs / pont Roberto.
 - Abandonnée le 2026-12-12 sur décision de l'utilisateur (plus de vocal).
+
+**⏸ Checkpoint** — Demander à l'utilisateur de faire `/compact` avant de continuer.
+Attendre sa réponse écrite. Ne pas commencer la phase suivante sans confirmation.
+
+## Phase 6 — Retours utilisateur à l'endroit courant [TODO]
+Demande utilisateur du 2026-12-20 : commenter par écrit à l'endroit où il se trouve dans l'interface, avec un bouton Urgent ; système unifié avec Studio Jeux, VertIA et un plugin VibeObs, latence minimale, économie de tokens.
+- Fait le 2026-12-20 : bouton « Commenter » et case Urgent sur chaque écran, `orguia/retours.py` (stockage JSONL, urgents, file, tri Haïku par lot, surveillant), route `/api/retour`, 92 tests.
+- Reste : essai réel du tri Haïku, lecture régulière de la file et classement dans la roadmap, accusé visible quand un retour change d'état, plugin VibeObs (validation de l'utilisateur), session cible des urgents par appli.
+- Tests : unitaires faits ; contrôle du bouton sur téléphone en `tests_manuels.md`.
 
 **⏸ Checkpoint** — Demander à l'utilisateur de faire `/compact` avant de continuer.
 Attendre sa réponse écrite. Ne pas commencer la phase suivante sans confirmation.

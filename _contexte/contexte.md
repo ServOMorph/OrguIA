@@ -7,10 +7,10 @@ Assistant d'organisation professionnelle
 Python 3.13, bibliothèque standard seule, SQLite (`data/orguia.db`, schéma v2), pytest (à lancer sous PowerShell). Serveur `ThreadingHTTPServer` sur 127.0.0.1:4019 (`python run.py`), exposé au téléphone par la passerelle de Roberto (route `/orguia`). Lecture seule chez les autres projets.
 
 ## État actuel (réécrit intégralement à chaque /close)
-Phases 1, 2, 3, 3 bis et 4 bis faites ; phase 4 faite sauf l'agenda, écran E05 à valider ; phase 5 (vocal) abandonnée.
-Écrans E01, E02, E03, E05, E06 ; serveur lancé par la tâche `OrguIA_Serveur` ; 71 tests passants.
-Séance de tests du 15/12 passée avec Roberto (16 tests sur 110).
-`/travail` : timer déplaçable et écrans plein écran en place (`travail/`), à éprouver le 20/12 ; trois images sur quatre manquantes.
+Phases 1, 2, 3, 3 bis, 4 bis faites ; phase 4 faite sauf agenda et décisions sur E05 ; phase 6 (retours « Commenter ») à ouvrir ; phase 5 (vocal) abandonnée.
+Écrans E01, E02, E03, E05, E06, E07 (débrief en diapositives) ; bouton Commenter sur chaque écran ; serveur lancé par la tâche `OrguIA_Serveur` ; 92 tests passants.
+Run de fin de semaine du 19/12 mené et débriefi ; commandes `/lancement_process_fin_de_semaine` et `/mise_en_veille_pc` créées.
+Séance de travail dimanche 20/12 10:00-11:00 avec `/travail` (premier usage réel) et tests avec Roberto.
 
 ## Décisions structurantes (append only — 10 entrées max, 5 lignes max/entrée, archiver au-delà)
 - 2026-12-11 : Initialisation du protocole vibecoding.
@@ -21,3 +21,5 @@ Séance de tests du 15/12 passée avec Roberto (16 tests sur 110).
 - 2026-12-12 : Serveur démarré par tâche Windows ; alerte de séance par le pont de Roberto (jeton lu hors git) ; maintenance VibeObs limitée aux 7 favoris.
 - 2026-12-15 : Commande `/travail` : objectif toujours demandé, cinquième du temps en créatif, amélioration proposée en fin de session.
 - 2026-12-15 : Génération d'images par le portail VertIA sous la session `orguia` ; le portail prend le jeton lui-même.
+- 2026-12-19 : Atlas hors de la boucle ; OrguIA pilote Studio Jeux, VibeObs, DcNo et Tableau de Bord (rythme selon les quotas), un relais d'OrguIA ne vaut jamais accord de l'utilisateur.
+- 2026-12-20 : Retours utilisateur à l'endroit courant : un format unique (`retours.jsonl`, `traites.jsonl`), urgent sans modèle, reste trié par lot par Haïku ; plugin unifié demandé à VibeObs ; la veille du PC est lancée par Tableau de Bord.

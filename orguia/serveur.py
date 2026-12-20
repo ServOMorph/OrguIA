@@ -12,7 +12,8 @@ if __package__ in (None, ""):
 
 from orguia.base import CHEMIN_BASE, RACINE, connecter
 from orguia.discussion import ECRANS, FICHIER_NOTES, TEXTE_MAX, Discussion, valider
-from orguia import roadmap, seances
+from orguia import retours, roadmap, seances
+from orguia.agenda import CHEMIN_AGENDA, lire_agenda, par_jour
 from orguia.atlas import DOSSIER_ATLAS, lire_atlas
 
 HOTE = "127.0.0.1"
@@ -50,9 +51,23 @@ dt{color:#9aa3ab}
 dd{margin:0;word-break:break-word}
 .vide{color:#7d858c;font-style:italic}
 pre{white-space:pre-wrap;word-break:break-word;margin:0;font:inherit}
-header{display:flex;align-items:center;gap:.6rem;position:relative}
+ul.debrief{margin:.2rem 0 .4rem;padding-left:1.1rem}
+ul.debrief li{margin-bottom:.35rem}
+section p{margin:.2rem 0 .5rem}
+section.diapo{font-size:1.08rem;padding:1rem}
+section.diapo h1{font-size:1.45rem}
+progress{width:100%;height:.5rem;margin-bottom:.6rem}
+details{background:#232b32;border:1px solid #3a4148;border-radius:8px;margin:.5rem 0;padding:0 .7rem}
+details summary{cursor:pointer;padding:.75rem 0;min-height:44px;color:#b9d3ea;font-weight:600}
+details[open]{padding-bottom:.5rem}
+nav.pas{display:flex;gap:.6rem;margin-bottom:1rem}
+nav.pas .pas{flex:1;text-align:center;min-height:48px;line-height:48px;border-radius:8px;background:#2b333a;color:#e6e6e3;text-decoration:none}
+nav.pas .suivant{background:#3c5266;color:#fff;font-weight:600}
+nav.pas .inactif{color:#7d858c}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+header::after{content:"";flex-basis:100%;height:0;order:1}
 header .ecran{font-size:.8rem;background:#3c5266;border-radius:4px;padding:0 .35rem}
-header .claude{position:absolute;left:50%;transform:translateX(-50%);background:#e6e6e3;color:#1b2730;border-radius:6px;padding:.3rem .7rem}
+header .claude{margin-left:auto;min-height:40px;display:inline-flex;align-items:center;background:#e6e6e3;color:#1b2730;border-radius:8px;padding:0 1rem}
 .contexte{color:#9aa3ab;font-size:.85rem;margin:0 0 .6rem}
 ul.messages{list-style:none;margin:0 0 .8rem;padding:0}
 ul.messages li{background:#1e252b;border:1px solid #30373d;border-radius:8px;padding:.5rem .7rem;margin-bottom:.4rem}
@@ -64,7 +79,17 @@ form.discussion textarea{width:100%;min-height:6rem;font:inherit;padding:.5rem;b
 form.discussion button{width:100%;min-height:44px;font:inherit;margin-top:.4rem;background:#3c5266;color:#fff;border:0;border-radius:6px}
 form.discussion button:disabled{opacity:.5}
 .etat{color:#9aa3ab;font-size:.9rem;min-height:1.3rem}
-header .nav{margin-left:auto;font-weight:400;font-size:.9rem}
+.retour-bouton{position:fixed;right:.8rem;bottom:.8rem;z-index:20;min-height:48px;padding:0 1.1rem;border:0;border-radius:24px;background:#e6e6e3;color:#1b2730;font:inherit;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.retour-bouton.urgent{background:#c0452b;color:#fff}
+.retour-feuille{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#1b2730;border-top:1px solid #3a4148;padding:.8rem;box-shadow:0 -4px 16px rgba(0,0,0,.6)}
+.retour-feuille[hidden]{display:none}
+.retour-feuille textarea{width:100%;min-height:7rem;font:inherit;padding:.5rem;border:1px solid #3a4148;border-radius:6px;background:#1e252b;color:#e6e6e3}
+.retour-urgent{display:flex;align-items:center;gap:.5rem;min-height:44px;margin:.3rem 0;font-weight:600}
+.retour-urgent input{width:1.4rem;height:1.4rem}
+.retour-actions{display:flex;gap:.6rem}
+.retour-actions button{flex:1;min-height:48px;font:inherit;border:0;border-radius:8px;background:#2b333a;color:#e6e6e3}
+.retour-actions button[type=submit]{background:#3c5266;color:#fff;font-weight:600}
+header .nav{order:2;flex:1 1 0;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;background:#2b333a;border-radius:8px;font-weight:600;font-size:.95rem}
 .poignee{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;border:1px solid #3a4148;border-radius:8px;background:#2b333a;color:#e6e6e3;font-size:1.3rem;line-height:1;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .poignee .rang{font-size:.75rem;color:#f0d98c}
 ul.liste li.glisse{opacity:.85;outline:2px solid #8a7030;border-radius:8px;position:relative;z-index:2}
@@ -120,6 +145,21 @@ fetch('api/favori',{method:'POST',headers:{'Content-Type':'application/json'},bo
 b.textContent=d.favori?'favori':'ajouter aux favoris';b.classList.toggle('actif',d.favori);if(listeP)location.reload();});})
 .catch(function(err){console.error(err);})
 .then(function(){b.disabled=false;});});
+var rb=document.getElementById('retour-bouton');
+if(rb){var rf=document.getElementById('retour-feuille'),rt=document.getElementById('retour-texte'),ru=document.getElementById('retour-urgent'),re=document.getElementById('retour-etat'),renv=document.getElementById('retour-envoyer');
+function ouvrirR(){rf.hidden=false;rb.hidden=true;rt.focus();}
+function fermerR(){rf.hidden=true;rb.hidden=false;}
+rb.addEventListener('click',ouvrirR);
+document.getElementById('retour-annuler').addEventListener('click',fermerR);
+ru.addEventListener('change',function(){renv.textContent=ru.checked?'Envoyer en urgent':'Envoyer';});
+document.getElementById('retour-form').addEventListener('submit',function(ev){ev.preventDefault();var t=rt.value.trim();if(!t)return;
+var parts=location.pathname.split('/'),k=parts.indexOf('projet'),projet=k>=0&&parts[k+1]?decodeURIComponent(parts[k+1]):'',chemin=k>=0?'/'+parts.slice(k).join('/'):'/'+parts.slice(-1)[0];
+renv.disabled=true;re.textContent='Envoi…';
+fetch('api/retour',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texte:t,urgent:ru.checked,ecran:document.body.dataset.ecran,url:chemin+location.search,projet:projet})})
+.then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.erreur||('erreur '+r.status));rt.value='';ru.checked=false;renv.textContent='Envoyer';re.textContent='';
+rb.classList.add('urgent');rb.textContent=d.urgent?'Urgent envoyé':'Envoyé';fermerR();setTimeout(function(){rb.classList.remove('urgent');rb.textContent='Commenter';},2500);});})
+.catch(function(err){re.textContent='Échec : '+err.message;})
+.then(function(){renv.disabled=false;});});}
 var f=document.getElementById('form-discussion');if(!f)return;
 var liste=document.getElementById('messages'),etat=document.getElementById('etat'),zone=f.querySelector('textarea'),bouton=f.querySelector('button');
 var noms={utilisateur:'Toi',claude:'Claude',outil:'Outil',erreur:'Erreur'};
@@ -204,6 +244,14 @@ def lien_discussion(ecran, url, projet=""):
     return "discussion?" + urlencode(params)
 
 
+FEUILLE_RETOUR = """<button type="button" id="retour-bouton" class="retour-bouton">Commenter</button>
+<div id="retour-feuille" class="retour-feuille" hidden>
+<form id="retour-form"><textarea id="retour-texte" maxlength="2000" placeholder="Commentaire sur cet écran…"></textarea>
+<label class="retour-urgent"><input type="checkbox" id="retour-urgent"> Urgent</label>
+<div class="retour-actions"><button type="button" id="retour-annuler">Annuler</button><button type="submit" id="retour-envoyer">Envoyer</button></div>
+<div class="etat" id="retour-etat"></div></form></div>"""
+
+
 def page(base, titre, corps, ecran="E01", lien=None):
     bouton = f'<a class="claude" href="{e(lien)}">Claude</a>' if lien else ""
     return f"""<!DOCTYPE html>
@@ -215,11 +263,12 @@ def page(base, titre, corps, ecran="E01", lien=None):
 <title>{e(titre)}</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header><a href="./">OrguIA</a><span class="ecran">{e(ecran)}</span>{bouton}<a class="nav" href="seances">Séances</a><a class="nav" href="roadmap">Roadmap</a></header>
+<body data-ecran="{e(ecran)}">
+<header><a href="./">OrguIA</a><span class="ecran">{e(ecran)}</span>{bouton}<a class="nav" href="seances">Séances</a><a class="nav" href="roadmap">Roadmap</a><a class="nav" href="debrief">Débrief</a></header>
 <main>
 {corps}
 </main>
+{FEUILLE_RETOUR}
 <script src="discussion.js"></script>
 </body>
 </html>"""
@@ -429,7 +478,22 @@ def vue_atlas(donnees):
 </section>"""
 
 
-def vue_roadmap(cnx, base, lien=None, maintenant=None, atlas=None):
+def vue_agenda(donnees):
+    if donnees is None:
+        return ('<section><h2>Agenda professionnel</h2>'
+                '<p class="vide">Export de l\'agenda illisible ou absent.</p></section>')
+    jours = "".join(
+        f"<li><div class=\"nom\">{e(jour)}</div>" + "".join(
+            f"<div class=\"meta\">{e(x['debut'][11:])}–{e(x['fin'][11:] if x['fin'][:10] == jour else x['fin'])} · "
+            f"{e(x['titre'])}{' · ' + e(x['lieu']) if x['lieu'] else ''}</div>" for x in liste) + "</li>"
+        for jour, liste in par_jour(donnees["evenements"]).items())
+    contenu = f'<ul class="roadmap">{jours}</ul>' if jours else '<p class="vide">Rien à venir.</p>'
+    return f"""<section><h2>Agenda professionnel (lecture seule)</h2>
+<p class="contexte">Copie non intégrée aux créneaux. Export du {e(donnees['du'] or 'inconnu')} au {e(donnees['au'] or 'inconnu')}, relevé le {e(donnees['releve'])}.</p>
+{contenu}</section>"""
+
+
+def vue_roadmap(cnx, base, lien=None, maintenant=None, atlas=None, agenda=None):
     groupes = roadmap.elements_actifs(cnx, maintenant)
     blocs = ["<h1>Roadmap dynamique</h1>",
              '<p class="contexte">Rangement par échéance, puis ce qui bloque. Tu valides l\'ordre.</p>']
@@ -463,6 +527,8 @@ def vue_roadmap(cnx, base, lien=None, maintenant=None, atlas=None):
         blocs.append("<section><h2>Terminé récemment</h2><ul>" + "".join(
             f"<li>{e(t['titre'])} <span class=\"badge\">{e(t['statut'])}</span></li>" for t in termines)
             + "</ul></section>")
+    if agenda is not None:
+        blocs.append(vue_agenda(lire_agenda(agenda, maintenant)))
     if atlas is not None:
         blocs.append(vue_atlas(lire_atlas(atlas)))
     return page(base, "OrguIA — roadmap", "".join(blocs), "E05", lien)
@@ -499,6 +565,85 @@ def vue_seances(base, chemin_base, fichier_creneaux, dossier, lien=None, mainten
                  + (f'<p class="vide">Illisibles : {e(", ".join(illisibles))}</p>' if illisibles else "")
                  + "</section>")
     return page(base, "OrguIA — séances", "".join(blocs), "E06", lien)
+
+
+def dernier_debrief(dossier):
+    try:
+        fichiers = sorted(Path(dossier).glob("debrief_*.md"))
+    except OSError:
+        return None
+    return fichiers[-1] if fichiers else None
+
+
+def lire_diapos(texte):
+    titre, diapos = "Débrief", []
+    for ligne in texte.splitlines():
+        ligne = ligne.strip()
+        if ligne.startswith("## "):
+            diapos.append({"titre": ligne[3:], "lignes": []})
+        elif ligne.startswith("# "):
+            titre = ligne[2:]
+        elif diapos:
+            diapos[-1]["lignes"].append(ligne)
+    return titre, diapos
+
+
+def corps_diapo(lignes):
+    sortie, items, detail = [], [], None
+
+    def cible():
+        return detail["contenu"] if detail is not None else sortie
+
+    def vider_items():
+        if items:
+            cible().append(f'<ul class="debrief">{"".join(items)}</ul>')
+            items.clear()
+
+    def fermer_detail():
+        nonlocal detail
+        vider_items()
+        if detail is not None:
+            sortie.append(f'<details><summary>{e(detail["resume"])}</summary>{"".join(detail["contenu"])}</details>')
+            detail = None
+
+    for ligne in lignes:
+        if not ligne:
+            fermer_detail()
+        elif ligne.startswith("? "):
+            fermer_detail()
+            detail = {"resume": ligne[2:], "contenu": []}
+        elif ligne.startswith("- "):
+            items.append(f"<li>{e(ligne[2:])}</li>")
+        else:
+            vider_items()
+            cible().append(f"<p>{e(ligne)}</p>")
+    fermer_detail()
+    return "".join(sortie)
+
+
+def vue_debrief(base, dossier, numero=1):
+    fichier = dernier_debrief(dossier)
+    if fichier is None:
+        return page(base, "OrguIA — débrief", '<p class="vide">Aucun débrief.</p>', "E07")
+    try:
+        titre, diapos = lire_diapos(fichier.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError):
+        diapos = []
+    if not diapos:
+        return page(base, "OrguIA — débrief", '<p class="vide">Débrief illisible.</p>', "E07")
+    total = len(diapos)
+    numero = min(max(numero, 1), total)
+    diapo = diapos[numero - 1]
+    avant = (f'<a class="pas" href="debrief?n={numero - 1}">Précédent</a>' if numero > 1
+             else '<span class="pas inactif">Précédent</span>')
+    apres = (f'<a class="pas suivant" href="debrief?n={numero + 1}">Suivant</a>' if numero < total
+             else '<span class="pas inactif">Fin</span>')
+    corps = (f'<p class="contexte">{e(titre)}</p>'
+             f'<progress max="{total}" value="{numero}"></progress>'
+             f'<section class="diapo"><p class="compte">Étape {numero} sur {total}</p>'
+             f'<h1>{e(diapo["titre"])}</h1>{corps_diapo(diapo["lignes"])}</section>'
+             f'<nav class="pas">{avant}{apres}</nav>')
+    return page(base, "OrguIA — débrief", corps, "E07")
 
 
 def contexte_discussion(query):
@@ -549,7 +694,10 @@ def chemin_notes():
 
 
 def creer_gestionnaire(chemin_base, discussion, notes, dossier_atlas=None,
-                       fichier_creneaux=seances.FICHIER_CRENEAUX, dossier_seances=seances.DOSSIER_SEANCES):
+                       fichier_creneaux=seances.FICHIER_CRENEAUX, dossier_seances=seances.DOSSIER_SEANCES,
+                       chemin_agenda=None, dossier_debrief=None, dossier_retours=None):
+    dossier_debrief = dossier_debrief or RACINE / "data" / "runs"
+    dossier_retours = dossier_retours or retours.DOSSIER_RETOURS
     verrou_ecriture = threading.Lock()
     etat_notes = {"signature": None}
 
@@ -618,6 +766,10 @@ def creer_gestionnaire(chemin_base, discussion, notes, dossier_atlas=None,
                 return self.envoyer(200, json.dumps(discussion.lire(), ensure_ascii=False),
                                     "application/json; charset=utf-8")
             page_courante = chemin + (f"?{url.query}" if url.query else "")
+            if chemin == "/debrief":
+                brut = (parse_qs(url.query).get("n") or ["1"])[0]
+                return self.envoyer(200, vue_debrief(base, dossier_debrief,
+                                                     int(brut) if brut.isdigit() and len(brut) < 4 else 1))
             if chemin == "/seances":
                 return self.envoyer(200, vue_seances(base, chemin_base, fichier_creneaux, dossier_seances,
                                                      lien_discussion("E06", page_courante)))
@@ -626,7 +778,7 @@ def creer_gestionnaire(chemin_base, discussion, notes, dossier_atlas=None,
                 cnx = ouvrir_lecture(chemin_base)
                 try:
                     return self.envoyer(200, vue_roadmap(cnx, base, lien_discussion("E05", page_courante),
-                                                         atlas=dossier_atlas))
+                                                         atlas=dossier_atlas, agenda=chemin_agenda))
                 finally:
                     cnx.close()
             cnx = ouvrir_lecture(chemin_base)
@@ -762,6 +914,17 @@ def creer_gestionnaire(chemin_base, discussion, notes, dossier_atlas=None,
                 if not accepte:
                     return self.json_reponse(409, {"erreur": "Claude répond déjà, attends la fin de l'échange"})
                 return self.json_reponse(202, {"ok": True})
+            if chemin == "/api/retour":
+                donnees = self.corps_json()
+                if donnees is None:
+                    return
+                try:
+                    identifiant = retours.ajouter(dossier_retours, donnees)
+                except ValueError as err:
+                    return self.json_reponse(400, {"erreur": str(err)})
+                except OSError as err:
+                    return self.json_reponse(503, {"erreur": f"enregistrement impossible : {err}"})
+                return self.json_reponse(202, {"ok": True, "id": identifiant, "urgent": bool(donnees.get("urgent"))})
             if chemin == "/api/favoris/ordre":
                 donnees = self.corps_json()
                 if donnees is None:
@@ -788,13 +951,15 @@ def creer_gestionnaire(chemin_base, discussion, notes, dossier_atlas=None,
 
 
 def creer_serveur(chemin_base=CHEMIN_BASE, hote=HOTE, port=PORT, discussion=None, notes=None,
-                  atlas=DOSSIER_ATLAS, creneaux=seances.FICHIER_CRENEAUX, dossier_seances=seances.DOSSIER_SEANCES):
+                  atlas=DOSSIER_ATLAS, creneaux=seances.FICHIER_CRENEAUX, dossier_seances=seances.DOSSIER_SEANCES,
+                  agenda=CHEMIN_AGENDA, dossier_retours=None):
     connecter(chemin_base).close()
     if discussion is None:
         discussion = Discussion(Path(chemin_base).parent)
     return ThreadingHTTPServer((hote, port),
                                creer_gestionnaire(chemin_base, discussion, notes or chemin_notes(), atlas,
-                                                  creneaux, dossier_seances))
+                                                  creneaux, dossier_seances, agenda,
+                                                  dossier_debrief=None, dossier_retours=dossier_retours))
 
 
 def main():

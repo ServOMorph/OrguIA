@@ -7,7 +7,7 @@ Assistant d'organisation professionnelle : application web mobile qui centralise
 Python 3.13 (bibliothèque standard seule), SQLite, pytest. Serveur local sur 127.0.0.1:4019, exposé au téléphone par la passerelle de Roberto.
 
 ## Structure
-- `orguia/` : code (base, import, serveur, discussion, roadmap, atlas, séances).
+- `orguia/` : code (base, import, serveur, discussion, roadmap, atlas, séances, agenda, retours).
 - `DOCUMENTATION/` : agent documentaire (fiches projets, scan en lecture seule).
 - `travail/` : timer et écrans plein écran de la commande `/travail`.
 - `tests/` : tests pytest.
@@ -16,4 +16,4 @@ Python 3.13 (bibliothèque standard seule), SQLite, pytest. Serveur local sur 12
 - Lancement : `python run.py`.
 
 ## État actuel
-Portefeuille, discussion avec Claude, roadmap dynamique et préparation des séances de tests manuels en service ; serveur lancé à l'ouverture de session, alerte de séance sur le téléphone. Reste : agenda professionnel (attente de sereniatech_dev). Le canal vocal est abandonné. Commande `/travail` (session chronométrée) ; timer visible et écrans plein écran en place, images à compléter.
+Portefeuille, discussion avec Claude, roadmap dynamique, préparation des séances de tests manuels et onglet Débrief en service ; bouton « Commenter » (avec Urgent) sur chaque écran, retours stockés dans `data/retours/`. Serveur lancé à l'ouverture de session. Commandes `/travail` (session chronométrée), `/lancement_process_fin_de_semaine` et `/mise_en_veille_pc`. Reste : décisions sur l'agenda et le bloc Atlas, plugin de retours avec VibeObs. Le canal vocal est abandonné.

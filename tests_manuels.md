@@ -33,3 +33,13 @@
 - Lancer `/travail` : le timer apparaît, se déplace à la souris, le clic droit change design, taille et opacité.
 - À la bascule créative, cliquer sur l'écran de pause : VS Code s'ouvre sur `BD_IA_V2`, sur l'écran principal, agrandi.
 - Validé quand : timer suivi sur une session entière et ouverture de VS Code par un clic réel.
+
+## Onglet Débrief sur le téléphone (ajouté le 2026-12-20)
+- Ouvrir OrguIA par la passerelle, toucher « Débrief » dans l'en-tête.
+- Attendu : « Étape 1 sur 15 », boutons Précédent et Suivant, lignes bleues qui se déplient au toucher.
+- Parcourir jusqu'à l'étape 15 ; l'en-tête ne doit pas déborder de l'écran.
+
+## Bouton Commenter sur le téléphone (ajouté le 2026-12-20)
+- Sur un écran de l'interface, toucher « Commenter », écrire un texte, cocher « Urgent », envoyer.
+- Attendu : le bouton affiche « Urgent envoyé » puis revient à « Commenter » ; l'en-tête reste lisible sur deux lignes.
+- Validé quand : un commentaire urgent déposé du téléphone arrive dans la session OrguIA.
