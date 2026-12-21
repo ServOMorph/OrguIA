@@ -37,6 +37,10 @@ une fois par fenêtre, puis sur des alertes d'une ligne.
 - Ménage au fur et à mesure : chaque session ferme, dès qu'ils ne servent plus, les terminaux qu'elle
   a ouverts, ses fenêtres de test Playwright et ses sessions de délégation en CLI. Elle ne ferme que
   ce qu'elle a ouvert elle-même.
+- Enregistrement au fur et à mesure : chaque tâche terminée est commitée localement (sans push) dès
+  qu'elle est verte ; aucun fichier de travail n'est laissé non enregistré à la fin d'une tâche.
+- Préavis avant tout arrêt : une session reçoit toujours un message « fin dans N minutes » avant
+  l'ordre d'arrêt, pour finir et enregistrer sa tâche en cours.
 - Chaque étape est journalisée dans `_contexte/journal_session.md` (heure relevée par `date +%H:%M`).
 - En mode `/telephone`, le format du mode s'applique à toutes les réponses.
 
@@ -47,13 +51,18 @@ une fois par fenêtre, puis sur des alertes d'une ligne.
 1. **État des lieux.** Relever l'heure. Lister les sessions avec `ListAgents`. Lire l'argument : heure
    de réinitialisation (défaut : la demander à Tableau de Bord) et sessions exclues. Demander à
    l'utilisateur s'il sera au PC ou au téléphone pendant le run : au téléphone, les tâches qui exigent
-   un écran ou un redémarrage d'application sont exclues du run.
+   un écran ou un redémarrage d'application sont exclues du run. Lister avant le run, avec chaque pilote,
+   ce qui exige la présence de l'utilisateur au PC (contrôle à l'écran, redémarrage d'application,
+   décision) et le placer dans un créneau où il y est : l'ajouter à `data/creneaux_travail.json` et à
+   `tests_manuels.md` après accord, sans l'inscrire ailleurs.
 
 2. **Quotas.** Obtenir de Tableau de Bord le quota par fenêtre (5 h, semaine, Fable, autres moteurs),
    l'heure de chaque remise à zéro, et l'emplacement de son fichier d'état s'il existe. Lire ce
    fichier plutôt que demander par message dès qu'il existe. Identifier la fenêtre limitante (le
    19/12/2026 : la semaine Claude, pas la fenêtre de 5 h) et suivre Fable dès le début. Lui demander
-   de tester ses seuils d'alerte avant de les poser.
+   de tester ses seuils d'alerte avant de les poser et de confirmer par un essai à blanc qu'aucune
+   fausse panne ne s'affiche (le 19/12/2026, un mauvais réglage a affiché « Claude ECHEC » de 12h21 à
+   12h40). Lui demander de conserver chaque relevé daté dans un fichier lisible par OrguIA.
 
 3. **Priorités et tâches.** Demander en un message à chaque pilote pressenti : (a) ses échéances ;
    (b) une file de 5 à 6 tâches courtes classées, chacune terminable et commitable seule en moins de
@@ -62,7 +71,9 @@ une fois par fenêtre, puis sur des alertes d'une ligne.
    lot, les décisions en attente : celles qu'il ne tranche pas sortent du run.
 
 4. **Budget et chaîne de pilotage.** Calculer le budget : points restants de la fenêtre limitante,
-   moins une marge de 1 point. Le répartir en points par session, la session de l'échéance la plus
+   moins une marge de 1 point. Le pilotage consomme lui-même du quota (OrguIA tourne sur Fable) :
+   noter en une ligne dans le cadre le nombre de relais prévus, et relever en fin de run le coût
+   du pilotage en points de semaine Fable. Le répartir en points par session, la session de l'échéance la plus
    proche en premier, et déléguer le développement aux moteurs hors quota Claude (OpenCode, Codex)
    partout où c'est possible. Repères mesurés le 19/12/2026 : quatre sessions en régime normal
    consomment environ 2 points de semaine en 10 minutes ; une session sobre qui délègue à OpenCode,
@@ -114,8 +125,9 @@ une fois par fenêtre, puis sur des alertes d'une ligne.
 
 ### C. Fin
 
-11. **Clôture du run.** Une minute avant la réinitialisation, demander le dernier relevé à Tableau de
-    Bord. À l'heure de réinitialisation : annoncer aux pilotes la fin du régime exceptionnel et le
+11. **Clôture du run.** Relevé de quota à heure fixe : une minute avant la réinitialisation (le
+    19/12/2026 : 16h59), demander le dernier relevé daté à Tableau de Bord et l'inscrire dans le bilan
+    (objectif atteint ou non). Aucun relevé n'avait été fait entre 16h17 et 17h. À l'heure de réinitialisation : annoncer aux pilotes la fin du régime exceptionnel et le
     retour aux règles habituelles, et demander à chaque session son retour en 5 lignes (fait et état
     laissé, gêne, manque, amélioration).
 
@@ -155,3 +167,7 @@ une fois par fenêtre, puis sur des alertes d'une ligne.
   phase de préparation, cadre écrit validé une fois par fenêtre, file de tâches courtes, budget en
   points par session, un seul émetteur d'ordres par session, alertes d'une ligne, reprise graduée
   près du plafond, repères de consommation mesurés, présence de l'utilisateur au PC ou au téléphone.
+- 2026-12-20 : corrections après la synthèse du débrief du 19/12, validées par l'utilisateur :
+  préavis avant arrêt, enregistrement au fur et à mesure, liste de ce qui exige le PC avec créneau,
+  essai à blanc des seuils de Tableau de Bord, relevés datés conservés et relevé à heure fixe avant la
+  réinitialisation, coût du pilotage noté dans le cadre et relevé au bilan.

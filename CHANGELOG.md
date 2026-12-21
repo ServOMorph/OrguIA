@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.6 — 2026-12-21
+
+### Ajouté
+- Onglet « Travail du jour » (E08, route `/travail`) : dernier cadre de `data/runs/`.
+- Commandes `/travail_du_jour`, `/lancement_travail_du_jour` (étape 0 de préparation des sessions) et `/debrief_du_jour` (débrief dans l'onglet Débrief, lecture des retours de l'interface).
+
+### Modifié
+- `/travail` et `/lancement_process_fin_de_semaine` corrigées d'après les séances du 20/12.
+- `travail/` : écrans au premier plan et toujours au-dessus, timer au design « tache ».
+
 ## v0.5 — 2026-12-20
 
 ### Ajouté

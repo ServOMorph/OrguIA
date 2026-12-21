@@ -16,4 +16,4 @@ Python 3.13 (bibliothèque standard seule), SQLite, pytest. Serveur local sur 12
 - Lancement : `python run.py`.
 
 ## État actuel
-Portefeuille, discussion avec Claude, roadmap dynamique, préparation des séances de tests manuels et onglet Débrief en service ; bouton « Commenter » (avec Urgent) sur chaque écran, retours stockés dans `data/retours/`. Serveur lancé à l'ouverture de session. Commandes `/travail` (session chronométrée), `/lancement_process_fin_de_semaine` et `/mise_en_veille_pc`. Reste : décisions sur l'agenda et le bloc Atlas, plugin de retours avec VibeObs. Le canal vocal est abandonné.
+Portefeuille, discussion avec Claude, roadmap dynamique, préparation des séances de tests manuels, onglets Débrief et Travail du jour en service ; bouton « Commenter » (avec Urgent) sur chaque écran, retours stockés dans `data/retours/`. Serveur lancé à l'ouverture de session. Commandes `/travail`, `/travail_du_jour`, `/lancement_travail_du_jour`, `/debrief_du_jour`, `/lancement_process_fin_de_semaine` et `/mise_en_veille_pc`. Reste : décisions sur l'agenda et le bloc Atlas, plugin de retours avec VibeObs. Le canal vocal est abandonné.

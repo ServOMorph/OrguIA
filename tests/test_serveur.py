@@ -11,7 +11,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from orguia.base import connecter
-from orguia.serveur import creer_serveur
+from orguia.serveur import creer_serveur, vue_travail
 
 
 @pytest.fixture
@@ -187,3 +187,23 @@ def test_ordre_des_favoris(tmp_path):
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_travail_du_jour_affiche_le_dernier_cadre(tmp_path):
+    (tmp_path / "cadre_2026-12-19.md").write_text("# Ancien\n\n## Vieux\n- a\n", encoding="utf-8")
+    (tmp_path / "cadre_2026-12-20.md").write_text(
+        "# Cadre du jour\n\nStatut : PROPOSE <script>\n\n## Budget\n- Plafond `25` points\n\n## Sessions\nTexte\n",
+        encoding="utf-8")
+    corps = vue_travail("/", tmp_path)
+    assert 'data-ecran="E08"' in corps
+    assert "Cadre du jour" in corps and "Ancien" not in corps
+    assert "Statut : PROPOSE" in corps and "<script>" not in corps
+    assert "<h2>Budget</h2>" in corps and "<li>Plafond 25 points</li>" in corps
+    assert "<h2>Sessions</h2>" in corps
+    assert 'href="travail"' in corps
+
+
+def test_travail_du_jour_sans_cadre(tmp_path):
+    assert "Aucun cadre" in vue_travail("/", tmp_path)
+    (tmp_path / "cadre_2026-12-20.md").write_text("texte sans section", encoding="utf-8")
+    assert "Cadre illisible" in vue_travail("/", tmp_path)

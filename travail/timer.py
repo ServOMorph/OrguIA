@@ -1,4 +1,6 @@
 import argparse
+import ctypes
+from ctypes import wintypes
 import json
 import time
 import tkinter as tk
@@ -7,7 +9,7 @@ from pathlib import Path
 
 CONFIG = Path(__file__).resolve().parent / "timer_config.json"
 DEFAUT = {"design": "cadran", "taille": 1.0, "opacite": 0.9, "x": None, "y": None}
-DESIGNS = ["minimal", "cadran", "bande"]
+DESIGNS = ["tache", "minimal", "cadran", "bande"]
 TAILLES = {"Petit": 0.7, "Moyen": 1.0, "Grand": 1.4}
 OPACITES = {"50 %": 0.5, "70 %": 0.7, "90 %": 0.9, "100 %": 1.0}
 FOND = "#120a35"
@@ -28,6 +30,16 @@ def charger():
 
 def sauver(cfg):
     CONFIG.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+
+
+def hauteur_barre(root):
+    try:
+        zone = wintypes.RECT()
+        ctypes.windll.user32.SystemParametersInfoW(48, 0, ctypes.byref(zone), 0)
+        h = root.winfo_screenheight() - zone.bottom
+    except (AttributeError, OSError):
+        h = 0
+    return h if 24 <= h <= 120 else 40
 
 
 def calculer_fin(args):
@@ -64,11 +76,18 @@ class Timer:
     def appliquer(self):
         s = self.cfg["taille"]
         d = self.cfg["design"]
-        dims = {"minimal": (150, 56), "cadran": (130, 130), "bande": (220, 52)}[d]
-        self.largeur, self.hauteur = int(dims[0] * s), int(dims[1] * s)
+        if d == "tache":
+            self.hauteur = hauteur_barre(self.root) - 8
+            self.largeur = int(self.hauteur * 3.2)
+        else:
+            dims = {"minimal": (150, 56), "cadran": (130, 130), "bande": (220, 52)}[d]
+            self.largeur, self.hauteur = int(dims[0] * s), int(dims[1] * s)
         self.canvas.configure(width=self.largeur, height=self.hauteur)
         self.root.attributes("-alpha", self.cfg["opacite"])
         self.dessiner()
+        if d == "tache":
+            y = self.root.winfo_screenheight() - self.hauteur - 4
+            self.root.geometry(f"+{self.root.winfo_x()}+{y}")
 
     def restant(self):
         return (self.fin - datetime.now()).total_seconds()
@@ -88,7 +107,11 @@ class Timer:
             couleur = ALERTE
         w, h_ = self.largeur, self.hauteur
         d = self.cfg["design"]
-        if d == "minimal":
+        if d == "tache":
+            c.create_text(w / 2, h_ * 0.45, text=texte, fill=couleur, font=("Segoe UI Semibold", max(int(h_ * 0.38), 8)))
+            c.create_rectangle(4, h_ - 5, w - 4, h_ - 2, fill="#3a2f6b", outline="")
+            c.create_rectangle(4, h_ - 5, 4 + (w - 8) * (1 - avance), h_ - 2, fill=couleur, outline="")
+        elif d == "minimal":
             c.create_text(w / 2, h_ / 2, text=texte, fill=couleur, font=("Segoe UI Semibold", int(22 * s)))
         elif d == "cadran":
             m_ = 10 * s

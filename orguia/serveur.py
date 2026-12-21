@@ -264,7 +264,7 @@ def page(base, titre, corps, ecran="E01", lien=None):
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-ecran="{e(ecran)}">
-<header><a href="./">OrguIA</a><span class="ecran">{e(ecran)}</span>{bouton}<a class="nav" href="seances">Séances</a><a class="nav" href="roadmap">Roadmap</a><a class="nav" href="debrief">Débrief</a></header>
+<header><a href="./">OrguIA</a><span class="ecran">{e(ecran)}</span>{bouton}<a class="nav" href="seances">Séances</a><a class="nav" href="roadmap">Roadmap</a><a class="nav" href="debrief">Débrief</a><a class="nav" href="travail">Travail du jour</a></header>
 <main>
 {corps}
 </main>
@@ -567,12 +567,16 @@ def vue_seances(base, chemin_base, fichier_creneaux, dossier, lien=None, mainten
     return page(base, "OrguIA — séances", "".join(blocs), "E06", lien)
 
 
-def dernier_debrief(dossier):
+def dernier_fichier(dossier, motif):
     try:
-        fichiers = sorted(Path(dossier).glob("debrief_*.md"))
+        fichiers = sorted(Path(dossier).glob(motif))
     except OSError:
         return None
     return fichiers[-1] if fichiers else None
+
+
+def dernier_debrief(dossier):
+    return dernier_fichier(dossier, "debrief_*.md")
 
 
 def lire_diapos(texte):
@@ -644,6 +648,30 @@ def vue_debrief(base, dossier, numero=1):
              f'<h1>{e(diapo["titre"])}</h1>{corps_diapo(diapo["lignes"])}</section>'
              f'<nav class="pas">{avant}{apres}</nav>')
     return page(base, "OrguIA — débrief", corps, "E07")
+
+
+def vue_travail(base, dossier):
+    fichier = dernier_fichier(dossier, "cadre_*.md")
+    if fichier is None:
+        return page(base, "OrguIA — travail du jour", '<p class="vide">Aucun cadre.</p>', "E08")
+    try:
+        texte = fichier.read_text(encoding="utf-8").replace("`", "")
+    except (OSError, UnicodeDecodeError):
+        return page(base, "OrguIA — travail du jour", '<p class="vide">Cadre illisible.</p>', "E08")
+    titre, sections = lire_diapos(texte)
+    preambule = []
+    for ligne in texte.splitlines():
+        ligne = ligne.strip()
+        if ligne.startswith("## "):
+            break
+        if ligne and not ligne.startswith("# "):
+            preambule.append(ligne)
+    if not sections:
+        return page(base, "OrguIA — travail du jour", '<p class="vide">Cadre illisible.</p>', "E08")
+    corps = f'<h1>{e(titre)}</h1>{corps_diapo(preambule)}'
+    for s in sections:
+        corps += f'<section><h2>{e(s["titre"])}</h2>{corps_diapo(s["lignes"])}</section>'
+    return page(base, "OrguIA — travail du jour", corps, "E08")
 
 
 def contexte_discussion(query):
@@ -770,6 +798,8 @@ def creer_gestionnaire(chemin_base, discussion, notes, dossier_atlas=None,
                 brut = (parse_qs(url.query).get("n") or ["1"])[0]
                 return self.envoyer(200, vue_debrief(base, dossier_debrief,
                                                      int(brut) if brut.isdigit() and len(brut) < 4 else 1))
+            if chemin == "/travail":
+                return self.envoyer(200, vue_travail(base, dossier_debrief))
             if chemin == "/seances":
                 return self.envoyer(200, vue_seances(base, chemin_base, fichier_creneaux, dossier_seances,
                                                      lien_discussion("E06", page_courante)))

@@ -1,10 +1,5 @@
 # Tests manuels en attente
 
-## URGENT — Changer le mot de passe Zimbra (demande transmise par Orga, 2026-12-12)
-- Les identifiants Zimbra ont été servis sur le réseau local avant le correctif de `run.py` d'Orga (2026-12-12).
-- Changer le mot de passe du compte Zimbra.
-- Validé quand : nouveau mot de passe actif.
-
 ## Classement des projets (phase 1, roadmap_mvp.md)
 - Ouvrir `DOCUMENTATION/INDEX.md` : vérifier la catégorie de chaque projet (certaines sont déduites du seul nom du dossier).
 - Corriger `DOCUMENTATION/classement.json` (catégorie, potentiel commercial, notes), puis relancer `python DOCUMENTATION/scan_projets.py`.
@@ -43,3 +38,14 @@
 - Sur un écran de l'interface, toucher « Commenter », écrire un texte, cocher « Urgent », envoyer.
 - Attendu : le bouton affiche « Urgent envoyé » puis revient à « Commenter » ; l'en-tête reste lisible sur deux lignes.
 - Validé quand : un commentaire urgent déposé du téléphone arrive dans la session OrguIA.
+
+## Onglet Travail du jour (route /travail, écran E08)
+- Sur le téléphone, via la passerelle de Roberto : ouvrir OrguIA, toucher « Travail du jour » dans l'en-tête.
+- Contrôler que le cadre du 20/12 s'affiche en sections lisibles (But, Horaire, Budget, Sessions, Permis, Interdit, Règle d'arrêt, Questions, Ménage, Suivi, À contrôler au PC, Réflexion Fable), sans défilement horizontal, et que l'en-tête reste utilisable avec quatre boutons.
+- Validé quand : l'onglet s'ouvre via la passerelle et se lit sur téléphone.
+
+## Écrans de travail au premier plan (début, pause, bilan, fin)
+- Lancer `python travail/lancer.py overlay <phase>` pour chaque phase, avec d'autres fenêtres ouvertes devant.
+- Attendu : l'écran s'affiche plein écran devant toutes les autres fenêtres ; sur « pause », un clic ouvre VS Code sur BD_IA_V2.
+- Contrôlé le 2026-12-20 : état des fenêtres seulement (toujours au-dessus, premier plan), pas l'aspect visuel ni l'ouverture de VS Code.
+- Validé quand : les quatre écrans se lisent devant toutes les fenêtres et la pause ouvre VS Code.
