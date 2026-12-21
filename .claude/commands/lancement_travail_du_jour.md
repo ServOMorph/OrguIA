@@ -26,6 +26,9 @@ par son plafond (un budget en points de la semaine Claude choisi par l'utilisate
    les lignes de confirmation à coller, afin qu'elles soient prêtes avant l'heure de début. Signaler
    les sessions absentes, occupées ou sans réponse, et ne les inclure au plan qu'une fois prêtes. Ne
    rien ouvrir ni relancer sans accord.
+   **Une seule session ouverte par agent.** Relever les noms en double parmi les sessions en ligne
+   (les entrées hors ligne ne comptent pas). En cas de doublon, demander à l'utilisateur laquelle
+   garder et de fermer lui-même l'autre ; ne pas lancer l'agent tant que le doublon subsiste.
 
 1. **Cadrage.** Relever l'heure. Lire l'argument ; demander ce qui manque : heure de fin, budget en %,
    sessions exclues, et si l'utilisateur est sur téléphone toute la journée (alors tout ce qui exige un
@@ -65,17 +68,26 @@ par son plafond (un budget en points de la semaine Claude choisi par l'utilisate
 7. **Validation dans chaque fenêtre.** Comme à l'étape 6 de `/lancement_process_fin_de_semaine` : un
    relais ne vaut pas accord chez les autres ; donner à l'utilisateur la phrase unique à saisir dans la
    fenêtre de chaque pilote. Sur téléphone, utiliser le mode d'accès qu'il a indiqué.
+   Avant le départ de l'utilisateur, chaque pilote liste tout ce qu'il aura à lui demander sur la
+   journée (accords, réserve de quota, prompt à valider, autorisations), pour qu'il y réponde dans la
+   fenêtre du pilote pendant qu'il est au PC.
 
 ### B. Lancement et suivi
 
 8. **Lancement.** Un message par pilote : chemin du cadre, budget, heure de fin. Demander à Tableau de
    Bord ses alertes de seuil (50 %, 75 %, 90 % du budget de la journée, et la limite de la semaine)
    avec relevés horodatés. Attendre une réponse de chaque pilote : prête ou bloquée.
+   À chaque ouverture de créneau, le pilote répond « démarré » ou « bloqué » sous 10 minutes ; passé ce
+   délai, regarder son état (`ListAgents`) et alerter l'utilisateur.
+   Tout retour de session suit le même format : fait, état laissé, gêne, manque, fichiers non commités,
+   heures réelles de début et de fin.
 
 9. **Suivi sur téléphone.** Messages à l'utilisateur en une à deux lignes (mode `/telephone`) : début,
    chaque seuil, chaque question d'une session (une à la fois, avec la proposition mise en avant), un
    point à heure fixe toutes les 2 heures au plus. Une question de session reçue pendant que l'utilisateur
    est indisponible attend ; elle ne bloque pas les autres tâches.
+   **Une décision, une seule fenêtre :** quand la question est posée dans la fenêtre d'une session, dire
+   à l'utilisateur d'aller y répondre, sans la trancher dans celle d'OrguIA.
 
 10. **Ajustements.** Mêmes règles que l'étape 9 de `/lancement_process_fin_de_semaine` : changements dans
     le cadre, « cadre mis à jour » en une ligne, reprise graduée, préavis avant tout arrêt.
@@ -101,6 +113,7 @@ par son plafond (un budget en points de la semaine Claude choisi par l'utilisate
 
 ## Historique des améliorations
 
+- 2026-12-21 : d'après les frictions du jour (VibeObs bloquée une heure, réponses contradictoires, noms en double), une seule session ouverte par agent contrôlée à l'étape 0, questions des pilotes posées avant le départ, « démarré ou bloqué » sous 10 minutes, format de retour unique, une décision dans une seule fenêtre.
 - 2026-12-20 : étape 0 de préparation des sessions (présence, joignabilité, lignes de confirmation des pilotes données d'un coup), d'après le retour #8 (temps perdu au lancement).
 - 2026-12-20 : lecture des retours de l'interface à l'étape 3, ceux qui visent les commandes de lancement alimentent l'étape 12.
 - 2026-12-20 : création, d'après la demande de l'utilisateur (travail autonome des sessions pendant

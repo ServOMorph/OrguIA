@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.7 — 2026-12-21
+
+### Ajouté
+- Commande `/maintenance` (modèle VibeObs) et `QUALITE_MAINTENANCE/regles_validation.md`.
+
+### Modifié
+- `/lancement_travail_du_jour` : une seule session par agent, questions des pilotes avant le départ, réponse sous 10 minutes, format de retour unique, une décision dans une seule fenêtre.
+- `/debrief_du_jour` : rapports et relevé demandés 15 minutes avant l'heure de fin.
+
 ## v0.6 — 2026-12-21
 
 ### Ajouté

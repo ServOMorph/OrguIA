@@ -48,3 +48,29 @@ Séance du 20/12 à 10h : réveil du PC, tunnel, pont et passerelle relancés pa
 
 ## Question bloquante pour la session suivante
 Aucune
+
+---
+
+# Session du 2026-12-20 au 2026-12-21
+
+## Décisions prises
+- Séance du 20/12 10:00-11:30 : objet changé par l'utilisateur en travail autonome des sessions pendant qu'il est sur téléphone ; cadre écrit `cadre_2026-12-20.md` validé à 11:30, verrou des sessions levé dans ce cadre, contrôles à l'écran autorisés, quota du jour +14 points de semaine Claude (11 % vers 25 %).
+- Run des sessions 11:30-21:00 piloté par OrguIA (Studio Jeux, VibeObs, sereniatech_dev ; DcNo, VertIA_v3, Appli Marie, Tableau de Bord en réflexion) ; les pilotes exigent la confirmation de l'utilisateur dans leur fenêtre ; deux redémarrages du PC, cause inconnue.
+- Réflexion Fable à 8 participants : boost Fable arrêté, plan du 21/12 validé tel quel, quota du 21/12 +14 points, premier lancement à partir du 21/12 avec accord le jour même.
+- Débrief dans l'onglet de l'UI après chaque travail du jour (`/debrief_du_jour`) ; retours de l'UI lus en début de séance ; étape 0 de préparation des sessions au lancement (retour #8).
+
+## Livrables produits ou modifiés
+- `.claude/commands/travail_du_jour.md`, `lancement_travail_du_jour.md`, `debrief_du_jour.md` : créés ; `travail.md`, `lancement_process_fin_de_semaine.md` : modifiés.
+- `orguia/serveur.py` (onglet Travail du jour, `/travail`), `tests/test_serveur.py`, `travail/lancer.py`, `travail/timer.py` : modifiés (94 tests passants au 21/12).
+- `data/runs/` (hors git) : cadre, réflexion Fable, débrief du 20/12 ; `debrief_2026-12-19.md` corrigé (retour #3).
+
+## Hypothèses validées / invalidées
+- VALIDE : écrans de travail au premier plan (4 sur 4, contrôle à l'écran) ; onglet Débrief du 20/12 contrôlé sur téléphone par l'utilisateur (retour #7).
+- INVALIDE : « boost Fable jusqu'au 11/01 » (arrêté à 11:17 sur ordre de l'utilisateur).
+- EN ATTENTE : travail déclaré par les 7 sessions (non contrôlé par OrguIA) ; cause des redémarrages.
+
+## Prochaine étape exacte
+Séance lundi 21/12 10:00-11:00 (SérénIATech) : `/travail`, correction de la base de documentation d'OrguIA (demande de VibeObs) ; premier lancement Fable possible à 11:00 avec l'accord de l'utilisateur.
+
+## Question bloquante pour la session suivante
+Aucune

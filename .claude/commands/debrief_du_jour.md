@@ -13,6 +13,9 @@ débrief est toujours présent : un fichier par jour, jamais écrasé ni supprim
 
 ## Procédure
 
+0. **Anticipation.** Demander les rapports des sessions et le relevé de quota 15 minutes avant l'heure
+   de fin du cadre, pour que le débrief soit prêt à l'heure.
+
 1. **Date et fichier.** Date = argument, sinon aujourd'hui (`date +%Y-%m-%d`). Fichier :
    `data/runs/debrief_AAAA-MM-JJ.md`. S'il existe déjà, le dire et demander s'il faut le compléter ;
    ne jamais l'écraser. Ne jamais toucher aux autres `debrief_*.md`.
@@ -66,6 +69,7 @@ débrief est toujours présent : un fichier par jour, jamais écrasé ni supprim
 
 ## Historique des améliorations
 
+- 2026-12-21 : étape 0, rapports et relevé demandés 15 minutes avant l'heure de fin.
 - 2026-12-20 : étape « Retours » (lecture et traitement des commentaires de l'interface, améliorations des trois commandes).
 - 2026-12-20 : création, à la demande de l'utilisateur (débrief du travail du jour visible dans l'UI
   passerelle après chaque run).

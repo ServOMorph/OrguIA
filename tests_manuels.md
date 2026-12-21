@@ -49,3 +49,7 @@
 - Attendu : l'écran s'affiche plein écran devant toutes les autres fenêtres ; sur « pause », un clic ouvre VS Code sur BD_IA_V2.
 - Contrôlé le 2026-12-20 : état des fenêtres seulement (toujours au-dessus, premier plan), pas l'aspect visuel ni l'ouverture de VS Code.
 - Validé quand : les quatre écrans se lisent devant toutes les fenêtres et la pause ouvre VS Code.
+
+## Débrief du 21/12 sur le téléphone (ajouté le 2026-12-21)
+- Ouvrir OrguIA par la passerelle, toucher « Débrief ».
+- Attendu : titre du lundi 21/12, 14 écrans, lignes « ? » qui se déplient.
